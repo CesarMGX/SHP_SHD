@@ -1,0 +1,38 @@
+/* src/styles.css */
+
+/* Manera correcta en Angular moderno: sin la "~" */
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+@import "aos/dist/aos.css";
+
+/* --- TEMA GAMER (El resto déjalo igual) --- */
+:root {
+  /* Paleta de Colores */
+  --bg-body: #0a0a0a;
+  --bg-panel: #16161a; 
+  /* ... resto del código ... */       /* Gris muy oscuro para barras */
+  --text-main: #fffffe;        /* Blanco */
+  --text-muted: #94a1b2;       /* Gris claro */
+  --accent-color: #7f5af0;     /* Morado principal */
+  --accent-glow: #d53f8c;      /* Un toque rosado/morado para brillos */
+  --border-color: #2cb67d;     /* Opcional: un verde Matrix o morado oscuro */
+}
+
+body, html {
+  height: 100%;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Personalizar scrollbar (Chrome/Edge/Safari) para que se vea pro */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-body);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 5px;
+}

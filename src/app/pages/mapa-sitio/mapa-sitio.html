@@ -1,0 +1,41 @@
+<section class="container my-5 text-center">
+  
+  <h2 class="text-purple-neon mb-5" data-aos="fade-down">MAPA DE HABILIDADES</h2>
+
+  <div class="tree-container">
+    
+    <div class="d-flex justify-content-center mb-0 position-relative" data-aos="zoom-in">
+      <a [routerLink]="rootNode.ruta" class="node-hex root-node text-decoration-none">
+        <div class="hex-content">
+          <i class="bi {{ rootNode.icono }} display-4 mb-2"></i>
+          <h5 class="fw-bold mb-0">{{ rootNode.titulo }}</h5>
+          <small class="d-none d-md-block text-white-50 mt-1">{{ rootNode.desc }}</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="connections-wrapper" data-aos="fade-in" data-aos-delay="300">
+      <div class="line-vertical-top"></div> <div class="line-horizontal"></div>  </div>
+
+    <div class="row justify-content-center g-4 mt-0">
+      
+      <div class="col-6 col-md-3 d-flex justify-content-center position-relative" 
+           *ngFor="let nodo of nodos; let i = index"
+           data-aos="fade-up" 
+           [attr.data-aos-delay]="400 + (i * 100)">
+        
+        <div class="line-vertical-connector"></div>
+
+        <a [routerLink]="nodo.ruta" class="node-hex child-node text-decoration-none" [ngClass]="nodo.color">
+          <div class="hex-content">
+            <i class="bi {{ nodo.icono }} fs-1 mb-2"></i>
+            <h6 class="fw-bold text-light mb-1">{{ nodo.titulo }}</h6>
+            <div class="skill-bar"></div> <small class="node-desc">{{ nodo.desc }}</small>
+          </div>
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</section>

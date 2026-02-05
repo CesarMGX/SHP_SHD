@@ -1,0 +1,68 @@
+<section class="hero text-center mb-5">
+  <h1 class="display-4 fw-bold">BIENVENIDO A <span class="text-purple-neon">GAMEZONE</span></h1>
+  <p class="lead text-muted">
+    Tu destino definitivo para noticias, reseñas y todo sobre el mundo gaming.
+  </p>
+  <hr class="my-4 border-purple" />
+</section>
+
+<section class="container">
+  <div class="row g-4">
+    <div
+      class="col-12 col-md-6 col-lg-4"
+      *ngFor="let juego of juegos; let i = index"
+      data-aos="fade-up"
+      [attr.data-aos-delay]="i * 100"
+    >
+      <div class="card game-card h-100">
+        <div class="img-container">
+          <img [src]="juego.imagen" [alt]="juego.titulo" class="card-img-top" />
+        </div>
+
+        <div class="card-body">
+          <h5 class="card-title text-purple-neon">{{ juego.titulo }}</h5>
+          <p class="card-text text-light small">{{ juego.descripcion }}</p>
+        </div>
+
+        <div class="card-footer border-0 bg-transparent">
+          <button class="btn btn-outline-purple w-100" (click)="abrirModal(juego)">
+            Ver Detalles
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal fade" id="modalJuego" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content game-modal-content">
+      <div *ngIf="juegoSeleccionado">
+        <div
+          class="modal-header-img"
+          [style.backgroundImage]="'url(' + juegoSeleccionado.imagen + ')'">
+        </div>
+
+        <div class="modal-body p-4">
+          <h2 class="text-purple-neon fw-bold mb-3">{{ juegoSeleccionado.titulo }}</h2>
+          <p class="text-light">{{ juegoSeleccionado.descripcion }}</p>
+
+          <hr class="border-purple my-4" />
+
+          <h5 class="text-white">Información del Juego:</h5>
+          <ul class="text-light">
+            <li><strong>Género:</strong> Acción / Aventura</li>
+            <li><strong>Valoración:</strong> ⭐⭐⭐⭐⭐ (4.8/5)</li>
+            <li><strong>Disponible en:</strong> PC, PS5, Xbox Series X</li>
+          </ul>
+
+          <div class="d-flex justify-content-end mt-4">
+            <button type="button" class="btn btn-outline-purple me-2" data-bs-dismiss="modal">
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

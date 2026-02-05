@@ -1,0 +1,97 @@
+/* --- CONTENEDORES OSCUROS --- */
+.search-container {
+    background-color: #16161a; /* Fondo gris muy oscuro */
+    border: 1px solid #333;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.search-container:hover {
+    border-color: var(--accent-color); /* Borde morado al pasar el mouse */
+    box-shadow: 0 0 20px rgba(127, 90, 240, 0.15);
+}
+
+/* --- INPUTS Y SELECTS PERSONALIZADOS --- */
+.custom-input {
+    background-color: #0a0a0a !important; /* Negro de fondo */
+    border: 1px solid #333;
+    color: #fffffe !important; /* Texto blanco */
+}
+
+/* Al escribir o seleccionar */
+.custom-input:focus {
+    background-color: #0a0a0a !important;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px rgba(127, 90, 240, 0.5) !important;
+}
+
+.custom-input::placeholder {
+    color: #6c757d;
+}
+
+/* --- BOTONES --- */
+.btn-purple {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+.btn-purple:hover {
+    background-color: #6a4bcb;
+    box-shadow: 0 0 15px var(--accent-color);
+}
+
+.custom-btn-outline {
+    border-color: #444;
+    color: #aaa;
+}
+.custom-btn-outline:hover {
+    background-color: #333;
+    color: white;
+    border-color: white;
+}
+
+/* --- LISTA DE RESULTADOS --- */
+.custom-results-list .list-group-item {
+    background-color: transparent; /* Transparente para ver el fondo oscuro */
+    border: none;
+    border-bottom: 1px solid #333;
+    color: #fff;
+    transition: all 0.2s ease;
+    padding: 15px;
+}
+
+.custom-results-list .list-group-item:last-child {
+    border-bottom: none;
+}
+
+/* Efecto Hover en resultados */
+.custom-results-list .list-group-item-action:hover {
+    background-color: #242629;
+    transform: translateX(5px); /* Pequeño desplazamiento a la derecha */
+    border-left: 3px solid var(--accent-color);
+}
+
+.title-glow {
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+/* --- BADGES Y ALERTAS --- */
+.badge-neon {
+    background-color: rgba(127, 90, 240, 0.15);
+    color: #d2c4ff;
+    border: 1px solid var(--accent-color);
+    font-weight: normal;
+    padding: 8px 12px;
+}
+
+.alert-custom-dark {
+    background-color: #0a0a0a;
+    border: 1px dashed #444;
+    color: #888;
+    padding: 20px;
+    border-radius: 8px;
+}

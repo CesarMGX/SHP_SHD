@@ -1,0 +1,84 @@
+<header class="topbar shadow-lg">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    
+    <div class="brand d-flex align-items-center">
+      <i class="bi bi-controller fs-3 me-2 text-purple-neon"></i>
+      <span>GAME<span class="text-purple-neon">ZONE</span></span>
+    </div>
+
+ <nav class="menu d-none d-md-flex">
+      
+      <a class="nav-link" 
+         routerLink="/" 
+         routerLinkActive="active-link" 
+         [routerLinkActiveOptions]="{ exact: true }">
+         <i class="bi bi-house-door-fill me-1"></i> Inicio
+      </a>
+
+      <a class="nav-link" routerLink="/elementos" routerLinkActive="active-link">
+        <i class="bi bi-cpu-fill me-1"></i> Elementos
+      </a>
+
+      <a class="nav-link" routerLink="/menu" routerLinkActive="active-link">
+        <i class="bi bi-list-stars me-1"></i> Menú
+      </a>
+
+      <a class="nav-link" routerLink="/breadcrumbs" routerLinkActive="active-link">
+        <i class="bi bi-signpost-2-fill me-1"></i> Breadcrumbs
+      </a>
+
+      <a class="nav-link" routerLink="/mapa-sitio" routerLinkActive="active-link">
+        <i class="bi bi-map-fill me-1"></i> Mapa
+      </a>
+
+      <a class="nav-link" routerLink="/busqueda" routerLinkActive="active-link">
+        <i class="bi bi-search"></i>
+      </a>
+      
+    </nav>
+
+    <form class="d-flex search-box" (submit)="$event.preventDefault(); goSearch()">
+      <div class="input-group input-group-sm">
+        <span class="input-group-text bg-dark border-secondary text-light">
+            <i class="bi bi-search"></i>
+        </span>
+        <input
+          class="form-control bg-dark border-secondary text-light custom-input"
+          placeholder="Buscar juego..."
+          [(ngModel)]="quickQuery"
+          name="quickQuery"
+        />
+        <button class="btn btn-purple" type="submit">Ir</button>
+      </div>
+    </form>
+
+  </div>
+</header>
+
+<main class="content container mt-4">
+  <div class="mb-3">
+      <app-breadcrumb></app-breadcrumb>
+  </div>
+  
+  <div class="router-container p-4 rounded shadow-sm">
+      <router-outlet></router-outlet>
+  </div>
+</main>
+
+<footer class="footer text-center mt-5">
+  <div class="mb-3">
+    <a href="https://instagram.com" target="_blank" class="me-3 social-icon social-insta">
+      <i class="bi bi-instagram fs-5"></i>
+    </a>
+    <a href="https://facebook.com" target="_blank" class="me-3 social-icon social-fb">
+      <i class="bi bi-facebook fs-5"></i>
+    </a>
+    <a href="https://twitter.com" target="_blank" class="me-3 social-icon social-tw">
+      <i class="bi bi-twitter fs-5"></i>
+    </a>
+    <a href="https://wa.me/" target="_blank" class="social-icon social-wa">
+      <i class="bi bi-whatsapp fs-5"></i>
+    </a>
+  </div>
+  <small><span class="text-purple-neon">Power to the Players</span></small>
+</footer>

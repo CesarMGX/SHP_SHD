@@ -1,0 +1,119 @@
+/* --- TOPBAR --- */
+.topbar {
+  background-color: var(--bg-panel);
+  border-bottom: 2px solid var(--accent-color); /* Línea morada neón abajo */
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(127, 90, 240, 0.3); /* Resplandor morado */
+}
+
+/* --- LOGO --- */
+.brand {
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  color: var(--text-main);
+  text-transform: uppercase;
+}
+
+.text-purple-neon {
+  color: var(--accent-color);
+  text-shadow: 0 0 10px rgba(127, 90, 240, 0.7); /* Efecto neón en texto */
+}
+
+/* --- MENU --- */
+.nav-link {
+  color: var(--text-muted);
+  font-weight: 500;
+  margin: 0 5px;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  text-decoration: none;
+  padding: 8px 16px;
+}
+
+.nav-link:hover {
+  color: var(--text-main);
+  background-color: rgba(127, 90, 240, 0.1); /* Fondo morado muy sutil */
+}
+
+/* Cuando el link está activo (página actual) */
+.active-link {
+  color: #fff !important;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 15px rgba(127, 90, 240, 0.5); /* Botón brillante */
+}
+
+/* --- BUSCADOR --- */
+.custom-input:focus {
+  background-color: #000;
+  color: #fff;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 0.25rem rgba(127, 90, 240, 0.25);
+}
+
+.btn-purple {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+.btn-purple:hover {
+  background-color: #6246ea; /* Un morado un poco más oscuro */
+  color: white;
+}
+
+/* --- CONTENIDO --- */
+.router-container {
+  background-color: var(--bg-panel); /* Fondo gris oscuro para el contenido */
+  border: 1px solid #2d2d30;
+  min-height: 80vh; /* Altura mínima */
+}
+
+/* --- FOOTER --- */
+.footer {
+  background-color: var(--bg-panel);
+  border-top: 1px solid #2d2d30;
+  padding: 20px 0;
+}
+
+/* --- REDES SOCIALES (FOOTER) --- */
+
+.social-icon {
+  color: #b0b0b0; /* Color base (gris apagado) */
+  transition: all 0.3s ease; /* Suavizado de la animación */
+  display: inline-block;
+}
+
+/* Efecto al pasar el mouse: Escala un poquito el ícono para impacto */
+.social-icon:hover {
+  transform: scale(1.2);
+}
+
+/* --- COLORES Y BRILLOS ESPECÍFICOS --- */
+
+/* Instagram (Rosado/Morado) */
+.social-insta:hover {
+  color: #d62976;
+  text-shadow: 0 0 15px #d62976;
+}
+
+/* Facebook (Azul) */
+.social-fb:hover {
+  color: #1877f2;
+  text-shadow: 0 0 15px #1877f2;
+}
+
+/* Twitter/X (Celeste) */
+.social-tw:hover {
+  color: #1da1f2;
+  text-shadow: 0 0 15px #1da1f2;
+}
+
+/* WhatsApp (Verde Neon) */
+.social-wa:hover {
+  color: #25d366;
+  text-shadow: 0 0 15px #25d366;
+}

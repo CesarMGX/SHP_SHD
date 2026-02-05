@@ -1,0 +1,156 @@
+<section class="container my-5">
+  
+  <h2 class="text-purple-neon mb-4" data-aos="fade-down">HUD DEL SISTEMA</h2>
+
+  <div class="row g-5">
+    
+    <div class="col-12 col-lg-6" data-aos="fade-right" data-aos-delay="100">
+      <div class="panel-box p-4">
+        <h4 class="text-light mb-3"><i class="bi bi-person-circle me-2"></i> Estado del Jugador</h4>
+        
+        <div class="mb-4">
+          <span class="badge bg-purple me-2">Nivel 50</span>
+          <span class="badge bg-danger me-2">Admin</span>
+          <span class="badge border border-purple text-purple-neon">Pro Player</span>
+        </div>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between text-light small">
+            <span>HP</span>
+            <span>{{ hpValue }}%</span>
+          </div>
+          <div class="progress bg-dark-alt" style="height: 20px;">
+            <div class="progress-bar bg-danger position-relative overflow-visible" 
+                 role="progressbar" 
+                 [style.width]="hpValue + '%'">
+                 <div style="position: absolute; right: 0; top: 0; bottom: 0; width: 5px; background: rgba(255,255,255,0.5); box-shadow: 0 0 10px white;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between text-light small">
+            <span>Energía</span>
+            <span>{{ manaValue }}%</span>
+          </div>
+          <div class="progress bg-dark-alt" style="height: 10px;">
+            <div class="progress-bar bg-info" role="progressbar" [style.width]="manaValue + '%'"></div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <div class="d-flex justify-content-between text-light small">
+            <span>XP</span>
+            <span>{{ xpValue }}%</span>
+          </div>
+          <div class="progress bg-dark-alt" style="height: 5px;">
+            <div class="progress-bar bg-warning" role="progressbar" [style.width]="xpValue + '%'"></div>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-danger btn-sm" (click)="recibirDano()">
+            <i class="bi bi-heartbreak"></i> Recibir Daño
+          </button>
+          <button class="btn btn-outline-success btn-sm" (click)="curar()">
+            <i class="bi bi-heart-pulse"></i> Curar
+          </button>
+        </div>
+
+      </div>
+
+      <div class="mt-4">
+        <div class="alert alert-custom-purple d-flex align-items-center" role="alert">
+          <i class="bi bi-controller fs-4 me-3"></i>
+          <div>
+            <strong>¡Conectado!</strong> Bienvenido de nuevo a GameZone.
+          </div>
+        </div>
+        <div class="alert alert-custom-dark d-flex align-items-center" role="alert">
+          <i class="bi bi-wifi-off fs-4 me-3 text-muted"></i>
+          <div>
+            <strong>Ping Normal:</strong> Tu conexión es buena (30ms).
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col-12 col-lg-6" data-aos="fade-left" data-aos-delay="300">
+      <div class="panel-box p-4 h-100">
+        <h4 class="text-light mb-3"><i class="bi bi-journal-text me-2"></i> Registro de Misiones</h4>
+        
+        <div class="accordion accordion-flush" id="accordionMisiones">
+          
+          <div class="accordion-item bg-transparent" *ngFor="let mision of misiones; let i = index">
+            <h2 class="accordion-header" [id]="'heading' + i">
+              <button class="accordion-button collapsed custom-accordion-btn" 
+                      type="button" 
+                      data-bs-toggle="collapse" 
+                      [attr.data-bs-target]="'#collapse' + i">
+                {{ mision.titulo }}
+                <span class="badge bg-secondary ms-auto small-badge">{{ mision.estado }}</span>
+              </button>
+            </h2>
+            <div [id]="'collapse' + i" 
+                 class="accordion-collapse collapse" 
+                 data-bs-parent="#accordionMisiones">
+              <div class="accordion-body text-light">
+                <p>{{ mision.descripcion }}</p>
+                <div class="text-purple-neon small">
+                  <i class="bi bi-gift-fill"></i> Recompensa: {{ mision.recompensa }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="modal fade" id="modalPeligro" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-danger">
+      
+      <div class="modal-body text-center p-4">
+        
+        <div *ngIf="!juegoTerminado">
+            <i class="bi bi-exclamation-triangle-fill text-danger display-1 mb-3 heart-beat"></i>
+            
+            <h2 class="text-danger fw-bold">¡ADVERTENCIA CRÍTICA!</h2>
+            <p class="text-light fs-5">
+              Poca vida, curarse en: <br>
+              <span class="display-2 fw-bold text-warning">{{ tiempoRestante }}</span>
+            </p>
+            
+            <div class="mt-4">
+              <button class="btn btn-danger btn-lg w-100 shadow-sm" (click)="curarDeEmergencia()">
+                <i class="bi bi-capsule"></i> CURARSE
+              </button>
+            </div>
+        </div>
+
+        <div *ngIf="juegoTerminado">
+            <i class="bi bi-skull-fill text-secondary display-1 mb-3"></i>
+            
+            <h2 class="text-secondary fw-bold">GAME OVER</h2>
+            <p class="text-light fs-5">
+              Haz Muerto<br>
+              Reinicia para intentarlo de nuevo
+            </p>
+            
+            <div class="mt-4">
+              <button class="btn btn-outline-light btn-lg w-100" (click)="reiniciarJuego()">
+                <i class="bi bi-arrow-repeat"></i> VOLVER A JUGAR
+              </button>
+            </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

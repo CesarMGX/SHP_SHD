@@ -1,0 +1,149 @@
+<section class="container my-5">
+  <div class="text-center mb-5" data-aos="fade-down">
+    <h2 class="text-purple-neon">
+      MERCADO NEGRO
+    </h2>
+    <p class="text-light">Equípate con lo mejor para tu próxima misión</p>
+  </div>
+
+  <div class="d-flex justify-content-center mb-4" data-aos="fade-up">
+    <div class="btn-group" role="group">
+      <button
+        type="button"
+        class="btn btn-outline-purple"
+        [class.active]="categoriaActual === 'armas'"
+        (click)="seleccionarCategoria('armas')"
+      >
+        <i class="bi bi-crosshair me-2"></i> Armas
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-purple"
+        [class.active]="categoriaActual === 'armaduras'"
+        (click)="seleccionarCategoria('armaduras')"
+      >
+        <i class="bi bi-shield-check me-2"></i> Armaduras
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-purple"
+        [class.active]="categoriaActual === 'consumibles'"
+        (click)="seleccionarCategoria('consumibles')"
+      >
+        <i class="bi bi-box-seam me-2"></i> Consumibles
+      </button>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div
+      class="col-12 col-md-6 col-lg-4"
+      *ngFor="let item of obtenerItemsFiltrados(); let i = index"
+      data-aos="zoom-in"
+      [attr.data-aos-delay]="i * 100"
+    >
+      <div class="card item-card h-100" [ngClass]="item.rareza">
+        <div class="card-body text-center">
+          <div class="icon-wrapper mb-3">
+            <i class="bi {{ item.icono }} display-4"></i>
+          </div>
+          <h5 class="card-title text-light fw-bold">{{ item.nombre }}</h5>
+          <p class="card-text text-light small">{{ item.descripcion }}</p>
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <span class="badge bg-dark border border-secondary">{{ item.rareza | uppercase }}</span>
+            <span class="text-warning fw-bold"><i class="bi bi-coin"></i> {{ item.precio }}</span>
+          </div>
+        </div>
+
+        <div class="card-footer border-0 bg-transparent pb-3">
+          <button class="btn btn-sm btn-action w-100" (click)="abrirModalCompra(item)">
+            COMPRAR
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal fade" id="modalCompra" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content game-modal-content">
+      <div class="modal-header border-bottom-0">
+        <h5 class="modal-title text-purple-neon fw-bold">
+          <i class="bi bi-cart-fill me-2"></i> Confirmar
+        </h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <div class="modal-body text-center p-4">
+        <div *ngIf="estadoCompra === 'seleccion' && itemSeleccionado">
+          <i class="bi {{ itemSeleccionado.icono }} display-1 text-light mb-3 d-block"></i>
+          <h3 class="text-white">{{ itemSeleccionado.nombre }}</h3>
+          <p class="text-light">{{ itemSeleccionado.descripcion }}</p>
+
+          <hr class="border-secondary" />
+
+          <div class="d-flex align-items-center justify-content-center mb-4">
+            <button class="btn btn-outline-secondary rounded-circle" (click)="decrementar()">
+              <i class="bi bi-dash"></i>
+            </button>
+            <input
+              type="text"
+              class="form-control bg-dark text-white text-center mx-3 quantity-input"
+              [value]="cantidadCompra"
+              readonly
+            />
+            <button class="btn btn-outline-secondary rounded-circle" (click)="incrementar()">
+              <i class="bi bi-plus"></i>
+            </button>
+          </div>
+
+          <div class="bg-dark p-3 rounded mb-4 border border-secondary">
+            <div class="d-flex justify-content-between text-light small">
+              <span>Precio Unitario:</span>
+              <span>{{ itemSeleccionado.precio }}</span>
+            </div>
+            <div class="d-flex justify-content-between text-warning fw-bold fs-5 mt-2">
+              <span>TOTAL:</span>
+              <span><i class="bi bi-coin"></i> {{ totalPagar }}</span>
+            </div>
+          </div>
+
+          <button class="btn btn-purple w-100 py-2 fw-bold" (click)="confirmarCompra()">
+            PAGAR
+          </button>
+        </div>
+
+        <div *ngIf="estadoCompra === 'procesando'">
+          <div
+            class="spinner-border text-purple-neon"
+            style="width: 4rem; height: 4rem"
+            role="status"
+          ></div>
+          <p class="mt-3 text-light animate-pulse">Conectando con Blockchain...</p>
+          <small class="text-light">Verificando saldo disponible</small>
+        </div>
+
+        <div *ngIf="estadoCompra === 'exito'">
+          <i class="bi bi-check-circle-fill text-success display-1 mb-3 animate-bounce"></i>
+          <h2 class="text-white">¡Compra Exitosa!</h2>
+          <p class="text-light">El objeto ha sido añadido a tu inventario.</p>
+
+          <div class="alert alert-dark border-success mt-3 text-start">
+            <small class="text-success d-block">Transacción ID: #TX-998231</small>
+            <small class="text-success"
+              >Item: {{ itemSeleccionado.nombre }} (x{{ cantidadCompra }})</small
+            >
+          </div>
+
+          <button class="btn btn-outline-light w-100 mt-3" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,136 @@
+/* --- BOTONES DE PESTAÑAS --- */
+.btn-outline-purple {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    padding: 10px 30px;
+}
+
+.btn-outline-purple:hover, 
+.btn-outline-purple.active {
+    background-color: var(--accent-color);
+    color: white;
+    box-shadow: 0 0 15px rgba(127, 90, 240, 0.4);
+}
+
+/* --- TARJETA DE ITEM --- */
+.item-card {
+    background-color: #16161a;
+    border: 2px solid #333; /* Borde por defecto */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+}
+
+.icon-wrapper {
+    color: #fffffe;
+    opacity: 0.8;
+}
+
+/* --- SISTEMA DE RAREZA (Colores de bordes y brillos) --- */
+
+/* Común: Gris/Blanco */
+.item-card.comun {
+    border-color: #94a1b2;
+}
+.item-card.comun .icon-wrapper { color: #94a1b2; }
+
+/* Raro: Azul */
+.item-card.raro {
+    border-color: #2cb67d; /* Un verde/azulado */
+    box-shadow: 0 0 5px rgba(44, 182, 125, 0.2);
+}
+.item-card.raro:hover {
+    box-shadow: 0 0 15px rgba(44, 182, 125, 0.5);
+}
+.item-card.raro .icon-wrapper { color: #2cb67d; }
+
+/* Épico: Morado (Tu color principal) */
+.item-card.epico {
+    border-color: #7f5af0;
+    box-shadow: 0 0 10px rgba(127, 90, 240, 0.3);
+}
+.item-card.epico:hover {
+    box-shadow: 0 0 25px rgba(127, 90, 240, 0.6);
+}
+.item-card.epico .icon-wrapper { color: #7f5af0; }
+
+/* Legendario: Dorado/Naranja */
+.item-card.legendario {
+    border-color: #ff8906;
+    box-shadow: 0 0 15px rgba(255, 137, 6, 0.4);
+}
+.item-card.legendario:hover {
+    box-shadow: 0 0 30px rgba(255, 137, 6, 0.8);
+}
+.item-card.legendario .icon-wrapper { color: #ff8906; }
+
+/* --- BOTÓN DE COMPRA --- */
+.btn-action {
+    background-color: #242629;
+    color: white;
+    border: 1px solid #333;
+    transition: all 0.2s;
+}
+.btn-action:hover {
+    background-color: #fffffe;
+    color: #000;
+    font-weight: bold;
+}
+
+/* --- ESTILOS DE LA MODAL DE COMPRA --- */
+
+/* Reutilizamos el estilo de modal gamer */
+.game-modal-content {
+    background-color: #16161a;
+    border: 1px solid var(--accent-color);
+    box-shadow: 0 0 30px rgba(127, 90, 240, 0.4);
+    color: white;
+}
+
+/* Input de cantidad */
+.quantity-input {
+    width: 60px;
+    border: 1px solid #333;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+.quantity-input:focus {
+    background-color: #0a0a0a;
+    color: white;
+    box-shadow: none;
+    border-color: var(--accent-color);
+}
+
+/* Botón principal */
+.btn-purple {
+    background-color: var(--accent-color);
+    color: white;
+    transition: all 0.3s;
+}
+.btn-purple:hover {
+    background-color: #6a4bcb;
+    box-shadow: 0 0 15px var(--accent-color);
+}
+
+/* Animaciones simples */
+.animate-pulse {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+.animate-bounce {
+    animation: bounce 0.5s;
+}
+
+@keyframes bounce {
+    0% { transform: scale(0); }
+    70% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}

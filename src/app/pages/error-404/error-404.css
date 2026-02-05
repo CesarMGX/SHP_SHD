@@ -1,0 +1,71 @@
+/* 1. IMPORTAMOS LA FUENTE PIXELADA (Al principio del archivo) */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Contenedor principal */
+.error-container {
+    min-height: 80vh;
+    background: radial-gradient(circle at center, #1a1a1d 0%, #0a0a0a 100%);
+    /* Patrón de cuadrícula opcional para dar más toque retro */
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+/* ESTILO DEL 404 PIXELADO */
+.glitch-text {
+    /* Usamos la fuente de videojuegos */
+    font-family: 'Press Start 2P', cursive; 
+    font-size: 8rem; /* Un poco más pequeño porque esta fuente es muy ancha */
+    color: var(--accent-color);
+    position: relative;
+    margin-bottom: 20px;
+    
+    /* SOMBRAS DURAS (0px de blur) para efecto Pixel */
+    text-shadow: 
+        4px 4px 0px #000, /* Borde negro para contraste */
+        6px 6px 0px #00ffff, /* Sombra Cyan */
+        -2px -2px 0px #ff00ff; /* Sombra Magenta */
+    
+    animation: pixel-glitch 2s infinite steps(2) alternate-reverse;
+}
+
+/* Animación de Glitch "a saltos" (steps) para que se sienta robótica/8-bit */
+@keyframes pixel-glitch {
+  0% {
+    text-shadow: 4px 4px 0px #000, 6px 6px 0px #00ffff, -2px -2px 0px #ff00ff;
+    transform: translate(0);
+  }
+  25% {
+    text-shadow: 4px 4px 0px #000, -4px 4px 0px #00ffff, 4px -4px 0px #ff00ff;
+    transform: translate(-4px, 4px); /* Movimiento brusco */
+  }
+  50% {
+    text-shadow: 4px 4px 0px #000, 4px -4px 0px #00ffff, -4px 4px 0px #ff00ff;
+    transform: translate(4px, -4px);
+  }
+  75% {
+    text-shadow: 4px 4px 0px #000, -4px -4px 0px #00ffff, 4px 4px 0px #ff00ff;
+    transform: translate(-4px, -4px);
+  }
+  100% {
+    text-shadow: 4px 4px 0px #000, 6px 6px 0px #00ffff, -2px -2px 0px #ff00ff;
+    transform: translate(0);
+  }
+}
+
+/* Estilo del botón (Igual que antes) */
+.btn-purple {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    transition: all 0.3s;
+    box-shadow: 0 0 15px rgba(127, 90, 240, 0.4);
+    font-family: sans-serif; /* El botón lo dejamos legible */
+}
+
+.btn-purple:hover {
+    background-color: #6a4bcb;
+    box-shadow: 0 0 25px var(--accent-color);
+    transform: scale(1.05);
+}

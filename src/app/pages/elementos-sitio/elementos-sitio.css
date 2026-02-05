@@ -1,0 +1,88 @@
+/* --- CONTENEDORES --- */
+.panel-box {
+  background-color: #16161a;
+  border: 1px solid #333;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* --- BADGES --- */
+.bg-purple {
+  background-color: var(--accent-color); /* Tu morado global */
+  color: white;
+}
+
+/* --- PROGRESS BARS --- */
+.bg-dark-alt {
+  background-color: #0a0a0a;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #333;
+}
+
+.progress-bar {
+  transition: width 0.5s ease; /* Animación suave al cambiar valor */
+  box-shadow: 0 0 10px currentColor; /* Resplandor del color de la barra */
+}
+
+/* --- ALERTAS PERSONALIZADAS --- */
+.alert-custom-purple {
+  background-color: rgba(127, 90, 240, 0.1);
+  border: 1px solid var(--accent-color);
+  color: #fff;
+}
+
+.alert-custom-dark {
+  background-color: #242629;
+  border: 1px solid #333;
+  color: #94a1b2;
+}
+
+/* --- ACORDEÓN GAMER (Lo más difícil de estilizar en Bootstrap) --- */
+.accordion-item {
+  border-bottom: 1px solid #333;
+}
+
+.custom-accordion-btn {
+  background-color: transparent !important;
+  color: #fffffe !important;
+  box-shadow: none !important; /* Quita el borde azul feo al hacer click */
+  padding: 15px 0;
+}
+
+/* Flecha del acordeón */
+.custom-accordion-btn::after {
+  filter: invert(1); /* Vuelve la flecha blanca */
+}
+
+/* Cuando el botón está abierto */
+.custom-accordion-btn:not(.collapsed) {
+  color: var(--accent-color) !important;
+  font-weight: bold;
+}
+
+.small-badge {
+  font-size: 0.7rem;
+  margin-left: 10px;
+}
+
+/* --- ESTILOS DE ALERTA CRÍTICA --- */
+
+/* Ventana roja de peligro */
+.modal-danger {
+  background-color: #1a0505; /* Fondo rojo muy oscuro, casi negro */
+  border: 2px solid #ff3333; /* Borde rojo brillante */
+  box-shadow: 0 0 50px rgba(255, 0, 0, 0.4); /* Resplandor rojo */
+  color: white;
+}
+
+/* Animación de latido para el ícono */
+.heart-beat {
+  animation: latido 1s infinite;
+}
+
+@keyframes latido {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.8; text-shadow: 0 0 20px red; }
+  100% { transform: scale(1); opacity: 1; }
+}

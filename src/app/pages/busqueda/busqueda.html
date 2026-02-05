@@ -1,0 +1,82 @@
+<div class="container mt-4">
+
+  <h2 class="text-purple-neon mb-4" data-aos="fade-down">
+    CENTRO DE BÚSQUEDA <small class="text-muted fs-6">Base de Datos</small>
+  </h2>
+
+  <div class="search-container p-4 mb-4" data-aos="fade-right">
+    <div class="card-body">
+      <h4 class="text-light mb-3"><i class="bi bi-search me-2"></i> Búsqueda por Palabras Clave</h4>
+      
+      <div class="input-group">
+        <input class="form-control custom-input" placeholder="Ej: menú, breadcrumbs, mapa..." [(ngModel)]="query"
+          (keyup.enter)="doSearch()" />
+        
+        <button class="btn btn-purple" (click)="doSearch()">Buscar</button>
+        <button class="btn btn-outline-secondary custom-btn-outline" (click)="clear()">Limpiar</button>
+      </div>
+      
+      <small class="text-light d-block mt-2">
+        Tip: escribe una palabra y presiona Enter.
+      </small>
+    </div>
+  </div>
+
+  <div class="search-container p-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+    <div class="card-body">
+      <h5 class="text-light mb-3"><i class="bi bi-sliders me-2"></i> Búsqueda avanzada (filtros)</h5>
+
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <label class="form-label text-light small">Tipo</label>
+          <select class="form-select custom-input" [(ngModel)]="filters.type" (change)="doSearch()">
+            <option value="todos">Todos</option>
+            <option value="pagina">Página</option>
+            <option value="seccion">Sección</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-8">
+          <label class="form-label text-light small">Sección/tema</label>
+          <select class="form-select custom-input" [(ngModel)]="filters.section" (change)="doSearch()">
+            <option value="todas">Todas</option>
+            <option *ngFor="let s of sections" [value]="s">{{ s }}</option>
+          </select>
+        </div>
+      </div>
+
+      <small class="text-light d-block mt-2">
+        Los filtros acotan resultados sin necesidad de escribir más palabras.
+      </small>
+    </div>
+  </div>
+
+  <div class="search-container p-4" data-aos="fade-up" data-aos-delay="200">
+    <div class="card-body">
+      <h4 class="text-light mb-3"><i class="bi bi-list-check me-2"></i> Resultados</h4>
+
+      <ng-container *ngIf="results$ | async as results">
+        <div *ngIf="results.length === 0" class="alert alert-custom-dark mb-0 text-center">
+          <i class="bi bi-search d-block fs-2 mb-2"></i>
+          No se encontraron resultados con los criterios actuales.
+        </div>
+
+        <div *ngIf="results.length > 0" class="list-group custom-results-list">
+          <a *ngFor="let item of results" class="list-group-item list-group-item-action" [routerLink]="item.path">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold text-purple-neon title-glow">{{ item.title }}</div>
+                <small class="text-light opacity-75">{{ item.description }}</small>
+              </div>
+              <span class="badge badge-neon">
+                {{ item.section }}
+              </span>
+            </div>
+          </a>
+        </div>
+      </ng-container>
+
+    </div>
+  </div>
+
+</div>
